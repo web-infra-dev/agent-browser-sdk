@@ -24,7 +24,7 @@ export class Browser extends BaseBrowser<Tabs> {
     options: { launchOrConnect: LaunchOptions } = { launchOrConnect: {} },
   ): Promise<Browser> {
     const browser = new Browser();
-    await browser.#init(options.launchOrConnect);
+    await browser.#init(options.launchOrConnect ?? {});
     return browser;
   }
 
@@ -71,7 +71,7 @@ export class Browser extends BaseBrowser<Tabs> {
 
   // #region launch & connect
 
-  async #init(options: LaunchOptions): Promise<void> {
+  async #init(options: LaunchOptions = {}): Promise<void> {
     const processedOptions = this.#processOptions(options);
 
     if (this.#isConnectMode(processedOptions)) {
